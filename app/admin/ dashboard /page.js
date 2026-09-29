@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "../../../lib/supabase/server";
 
 const adminSections = [
   {
@@ -39,7 +41,18 @@ const adminSections = [
   },
 ];
 
-export default function AdminDashboardPage() {
+export default async function AdminDashboardPage() {
+  const supabase = createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // No Supabase login = no access to the dashboard.
+  if (!user) {
+    redirect("/admin");
+  }
+
   return (
     <main className="admin-dashboard">
       <header className="admin-dashboard-header">
@@ -68,8 +81,12 @@ export default function AdminDashboardPage() {
           <h2>Welcome to your Ready2Care dashboard.</h2>
 
           <p>
-            Use this area to manage the educational resources available on
-            Ready2Care. Choose a section below to begin.
+            You are signed in as <strong>{user.email}</strong>.
+          </p>
+
+          <p>
+            Choose a section below to manage your Ready2Care educational
+            resources.
           </p>
         </div>
 
@@ -110,9 +127,7 @@ export default function AdminDashboardPage() {
               key={section.title}
             >
               <h3>{section.title}</h3>
-
               <p>{section.description}</p>
-
               <span>Manage Content →</span>
             </Link>
           ))}
@@ -122,8 +137,7 @@ export default function AdminDashboardPage() {
           <strong>Administrator area</strong>
           <p>
             This dashboard is intended for authorized Ready2Care
-            administrators. Student-facing educational resources remain
-            separate from the administrative area.
+            administrators.
           </p>
         </div>
       </section>
