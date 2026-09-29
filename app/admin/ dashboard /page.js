@@ -46,11 +46,19 @@ export default async function AdminDashboardPage() {
 
   const {
     data: { user },
+    error,
   } = await supabase.auth.getUser();
 
-  // No Supabase login = no access to the dashboard.
-  if (!user) {
+  // Not signed in
+  if (error || !user) {
     redirect("/admin");
+  }
+
+  // Signed in, but not an administrator
+  const role = user.app_metadata?.role;
+
+  if (role !== "admin") {
+    redirect("/");
   }
 
   return (
@@ -81,7 +89,7 @@ export default async function AdminDashboardPage() {
           <h2>Welcome to your Ready2Care dashboard.</h2>
 
           <p>
-            You are signed in as <strong>{user.email}</strong>.
+            Signed in as <strong>{user.email}</strong>
           </p>
 
           <p>
@@ -107,8 +115,8 @@ export default async function AdminDashboardPage() {
           </div>
 
           <div className="admin-stat-card">
-            <span>R2C</span>
-            <p>Ready2Care Admin</p>
+            <span>ADMIN</span>
+            <p>Authorized Access</p>
           </div>
         </div>
 
@@ -127,16 +135,19 @@ export default async function AdminDashboardPage() {
               key={section.title}
             >
               <h3>{section.title}</h3>
+
               <p>{section.description}</p>
+
               <span>Manage Content →</span>
             </Link>
           ))}
         </div>
 
         <div className="admin-dashboard-note">
-          <strong>Administrator area</strong>
+          <strong>Administrator Area</strong>
+
           <p>
-            This dashboard is intended for authorized Ready2Care
+            This dashboard is restricted to authorized Ready2Care
             administrators.
           </p>
         </div>
