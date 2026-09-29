@@ -55,16 +55,14 @@ export default function HomePage() {
   return (
     <main className="site-shell">
 
-      {/* ========================================
-          HEADER
-      ======================================== */}
+      {/* HEADER */}
       <header className="site-header">
         <div className="header-inner">
 
-          {/* LOGO */}
+          {/* READY2CARE LOGO */}
           <Link href="/" className="brand">
             <img
-              src="/ready2care-logo.jpg"
+              src="/logo.jpg"
               alt="Ready2Care"
               className="brand-logo"
             />
@@ -93,9 +91,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* ========================================
-          HERO
-      ======================================== */}
+      {/* HERO */}
       <section className="home-hero">
         <div className="page-container hero-grid">
 
@@ -129,36 +125,25 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* RIGHT SIDE HERO CARD */}
           <div className="hero-card">
-            <p className="hero-card-label">
-              STUDY CENTER
-            </p>
+            <p className="hero-card-label">STUDY CENTER</p>
 
-            <h2>
-              Everything organized in one place.
-            </h2>
+            <h2>Everything organized in one place.</h2>
 
             <div className="hero-feature-list">
 
               <div className="hero-feature">
                 <span>01</span>
-
                 <div>
                   <strong>Learn</strong>
-
-                  <p>
-                    Review CNA and HCA study topics.
-                  </p>
+                  <p>Review CNA and HCA study topics.</p>
                 </div>
               </div>
 
               <div className="hero-feature">
                 <span>02</span>
-
                 <div>
                   <strong>Practice</strong>
-
                   <p>
                     Check your knowledge with practice activities.
                   </p>
@@ -167,10 +152,8 @@ export default function HomePage() {
 
               <div className="hero-feature">
                 <span>03</span>
-
                 <div>
                   <strong>Build Skills</strong>
-
                   <p>
                     Review important caregiving skills and procedures.
                   </p>
@@ -179,10 +162,8 @@ export default function HomePage() {
 
               <div className="hero-feature">
                 <span>04</span>
-
                 <div>
                   <strong>Prepare</strong>
-
                   <p>
                     Use career resources when you're ready for the next step.
                   </p>
@@ -194,36 +175,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ========================================
-          RESOURCE CENTER
-      ======================================== */}
-      <section
-        className="resource-section"
-        id="resources"
-      >
+      {/* RESOURCE CENTER */}
+      <section className="resource-section" id="resources">
         <div className="page-container">
 
           <div className="section-heading">
-
             <div>
-              <p className="eyebrow">
-                LEARNING RESOURCES
-              </p>
-
-              <h2>
-                Ready2Care Resource Center
-              </h2>
+              <p className="eyebrow">LEARNING RESOURCES</p>
+              <h2>Ready2Care Resource Center</h2>
             </div>
 
             <p>
               Choose the area you need today. Everything is organized so you
               can spend less time searching and more time studying.
             </p>
-
           </div>
 
           <div className="resource-grid">
-
             {resources.map((resource) => (
               <Link
                 href={resource.href}
@@ -234,32 +202,25 @@ export default function HomePage() {
                   {resource.label}
                 </span>
 
-                <h3>
-                  {resource.title}
-                </h3>
+                <h3>{resource.title}</h3>
 
-                <p>
-                  {resource.description}
-                </p>
+                <p>{resource.description}</p>
 
                 <span className="resource-link">
                   {resource.action} →
                 </span>
               </Link>
             ))}
-
           </div>
+
         </div>
       </section>
 
-      {/* ========================================
-          QUICK START
-      ======================================== */}
+      {/* QUICK START */}
       <section className="quick-start-section">
         <div className="page-container">
 
           <div className="quick-start-card">
-
             <div>
               <p className="eyebrow">
                 NOT SURE WHERE TO BEGIN?
@@ -277,11 +238,7 @@ export default function HomePage() {
             </div>
 
             <div className="quick-start-actions">
-
-              <Link
-                href="/cna"
-                className="primary-button"
-              >
+              <Link href="/cna" className="primary-button">
                 CNA Resources
               </Link>
 
@@ -291,73 +248,45 @@ export default function HomePage() {
               >
                 HCA Resources
               </Link>
-
             </div>
           </div>
+
         </div>
       </section>
 
-      {/* ========================================
-          STUDY NOTE
-      ======================================== */}
+      {/* STUDY NOTE */}
       <section className="study-note-section">
         <div className="page-container">
 
           <div className="study-note">
-            <strong>
-              Ready2Care study note:
-            </strong>{" "}
-
-            Ready2Care provides supplemental educational and study resources.
-            These materials do not replace an approved training program,
-            instructor guidance, supervised skills or clinical training,
-            competency evaluation, employer requirements, or applicable
-            certification requirements.
+            <strong>Ready2Care study note:</strong>{" "}
+            Ready2Care provides supplemental educational and study
+            resources. These materials do not replace an approved training
+            program, instructor guidance, supervised skills or clinical
+            training, competency evaluation, employer requirements, or
+            applicable certification requirements.
           </div>
 
         </div>
       </section>
 
-      {/* ========================================
-          FOOTER
-      ======================================== */}
+      {/* FOOTER */}
       <footer className="site-footer">
         <div className="page-container footer-inner">
 
           <div>
-            <strong>
-              Ready2Care
-            </strong>
-
+            <strong>Ready2Care</strong>
             <p>
               Study smarter. Build skills. Step into care with confidence.
             </p>
           </div>
 
           <div className="footer-links">
-            <Link href="/cna">
-              CNA
-            </Link>
-
-            <Link href="/hca">
-              HCA
-            </Link>
-
-            <Link href="/practice">
-              Practice
-            </Link>
-
-            <Link href="/skills">
-              Skills
-            </Link>
-
-            <Link href="/career">
-              Career
-            </Link>
-
-            <Link href="/admin">
-              Admin
-            </Link>
+            <Link href="/cna">CNA</Link>
+            <Link href="/hca">HCA</Link>
+            <Link href="/practice">Practice</Link>
+            <Link href="/skills">Skills</Link>
+            <Link href="/career">Career</Link>
           </div>
 
         </div>
